@@ -1,0 +1,31 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: creatorhub-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/creatorhub}
+    username: ${DB_USER:creatorhub}
+    password: ${DB_PASSWORD:local_dev_only_change_me}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      timeout: 3s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:3000}

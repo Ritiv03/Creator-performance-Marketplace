@@ -1,0 +1,47 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Next.js and Node.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+*.tsbuildinfo
+
+# Java and Spring Boot
+target/
+*.class
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# IDE files
+.idea/
+.vscode/
+*.iml/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database and local storage
+data/
+mysql-data/
+redis-data/
+*.sql.gz
+
+# Testing
+coverage/

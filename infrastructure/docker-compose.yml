@@ -1,0 +1,30 @@
+name: creatorhub
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: creatorhub
+      MYSQL_USER: creatorhub
+      MYSQL_PASSWORD: ${DB_PASSWORD:-local_dev_only_change_me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local_root_only_change_me}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u creatorhub -p\"$$MYSQL_PASSWORD\" creatorhub -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  mysql_data:
