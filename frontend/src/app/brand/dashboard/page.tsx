@@ -1,2 +1,2 @@
-import { AccountScreen } from "@/features/auth/screens";
-export default function Page(){return <AccountScreen role="brand"/>;}
+import { DashboardScreen } from "@/features/dashboard/screen";
+export default function Page(){return <DashboardScreen role="brand"/>;}
