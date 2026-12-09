@@ -21,10 +21,10 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main id="main-content">
-        <Container className="grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:py-24">
+        <Container className="marketing-hero grid min-w-0 items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:py-24">
           <div>
             <Eyebrow>Performance meets creativity</Eyebrow>
-            <h1 className="text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">Great content.<br/><span className="text-primary">Real impact.</span><br/>Better rewards.</h1>
+            <h1 className="text-[clamp(2.25rem,7vw,3rem)] font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">Great content.<br/><span className="text-primary">Real impact.</span><br/>Better rewards.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">A marketplace connecting ambitious brands with talented creators. Launch campaigns, measure verified performance and reward results.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row"><ActionLink href={routes.brandRegister}>I&apos;m a Brand</ActionLink><ActionLink href={routes.creatorRegister} variant="secondary">I&apos;m a Creator</ActionLink></div>
             <p className="mt-5 text-sm text-muted-foreground">Currently in development · Explore our marketplace vision</p>

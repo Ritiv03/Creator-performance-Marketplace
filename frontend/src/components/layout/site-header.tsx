@@ -11,7 +11,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <header className="border-b border-border bg-background text-foreground" onKeyDown={(event) => {
+    <header className="marketing-header border-b border-border bg-background text-foreground" onKeyDown={(event) => {
       if (event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); }
     }}>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3">Skip to content</a>

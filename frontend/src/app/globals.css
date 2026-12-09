@@ -58,3 +58,29 @@ body { margin: 0; background: var(--background); color: var(--foreground); }
     @apply bg-background text-foreground; }
   html {
     @apply font-sans; } }
+
+/* Step 20: opt-in marketing motion and responsive polish. */
+.marketing-hero > * { min-width: 0; overflow-wrap: anywhere; }
+.marketing-action { overflow-wrap: anywhere; transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.marketing-card { transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+.marketing-header a, .marketing-header button, #main-content summary { transition: background-color 180ms ease, color 180ms ease; }
+#main-content summary { padding-block: 0.5rem; min-height: 44px; }
+#main-content summary:hover { color: var(--primary); }
+#main-content section[id] { scroll-margin-top: 1rem; }
+@media (hover: hover) and (pointer: fine) {
+  .marketing-action:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgb(23 23 23 / 10%); }
+  .marketing-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgb(23 23 23 / 8%); border-color: var(--primary); }
+}
+.marketing-action:active { transform: translateY(0) scale(.98); }
+@keyframes marketing-enter { from { opacity: .65; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-hero > * { animation: marketing-enter 380ms ease-out both; }
+}
+@media (max-width: 359px) {
+  .marketing-action { padding-inline: 1rem; }
+  .marketing-card { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing-hero > *, .marketing-action, .marketing-card, .marketing-header a, .marketing-header button, #main-content summary { animation: none; transition: none; transform: none; }
+  .marketing-action:hover, .marketing-action:active, .marketing-card:hover { transform: none; }
+}

@@ -6,5 +6,5 @@ const variants = {
   accent: "bg-brand-orange text-neutral-900 hover:bg-brand-orange/90",
 };
 export function ActionLink({ href, children, variant = "primary", compact = false }: { href: string; children: ReactNode; variant?: keyof typeof variants; compact?: boolean }) {
-  return <Link href={href} className={`inline-flex items-center justify-center rounded-lg font-semibold transition-colors motion-reduce:transition-none ${compact ? "px-5 py-2.5 text-sm" : "px-8 py-4"} ${variants[variant]}`}>{children}</Link>;
+  return <Link href={href} className={`marketing-action inline-flex min-h-11 max-w-full text-center items-center justify-center rounded-lg font-semibold ${compact ? "px-5 py-2.5 text-sm" : "px-8 py-4"} ${variants[variant]}`}>{children}</Link>;
 }
