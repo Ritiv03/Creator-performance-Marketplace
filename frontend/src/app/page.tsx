@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ActionLink } from "@/components/shared/action-link";
@@ -45,6 +46,7 @@ export default function Home() {
         <section id="about"><Container className="py-16 sm:py-24"><SectionHeading title="About CreatorHub" description="We are building a performance-based creator marketplace with clear campaign terms, evidence-backed measurement and transparent earnings."/><div className="mt-12 grid gap-8 lg:grid-cols-[1fr_2fr]"><h2 className="text-3xl font-bold">Questions, answered.</h2><div className="divide-y divide-border border-y border-border">{questions.map(([q,a])=><details key={q} className="group py-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 leading-relaxed text-muted-foreground">{a}</p></details>)}</div></div></Container></section>
         <Container className="pb-16 sm:pb-24"><section className="rounded-3xl bg-[#171717] px-6 py-12 text-center text-white sm:p-16"><h2 className="text-4xl font-bold tracking-tight sm:text-5xl">Let&apos;s make creativity count.</h2><p className="mx-auto mt-4 max-w-xl text-neutral-300">Explore the brand and creator experiences we are building.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><ActionLink href={routes.brandRegister} variant="accent">For brands</ActionLink><a href={routes.creatorRegister} className="rounded-lg border border-white/60 px-8 py-4 font-semibold hover:bg-white/10">For creators</a></div></section></Container>
       </main>
+      <div className="mx-auto max-w-4xl px-4 pb-10"><Image src="/images/marketplace-flow.svg" alt="" width={720} height={240} className="h-auto w-full rounded-3xl" /></div>
       <SiteFooter />
     </div>
   );

@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="mx-auto max-w-4xl space-y-4 p-6" aria-busy="true" role="status"><p>Loading CreatorHub…</p><div aria-hidden="true" className="h-32 animate-pulse rounded-2xl bg-muted motion-reduce:animate-none"/></main>;}
