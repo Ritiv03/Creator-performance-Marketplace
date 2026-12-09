@@ -23,3 +23,6 @@ export const auth:AuthService={
 export function destination(u:User){return !u.verified?'/verify-email':u.role==='admin'?'/admin/dashboard':u.onboarded?`/${u.role}/dashboard`:`/${u.role}/onboarding`;}
 
 export function listDemoUsers():User[]{return read().map(publicUser);}
+
+export function updateDemoName(name:string){if(!name.trim())throw Error('Enter a display name.');return update({...current(),name:name.trim()});}
+export async function changeDemoPassword(oldPassword:string,newPassword:string){validate(newPassword);const a=current();if(a.digest!==await digest(oldPassword))throw Error('Current password is incorrect.');if(current().email!==a.email)throw Error('Session changed.');update({...current(),digest:await digest(newPassword)});}
