@@ -1,5 +1,5 @@
 export type Status='Draft'|'Active'|'Paused'|'Completed';
-export type Application={id:string;name:string;status:'Pending'|'Accepted'|'Rejected'};
+export type Application={id:string;name:string;creatorEmail?:string;status:'Pending'|'Accepted'|'Rejected'};
 export type Campaign={id:string;title:string;objective:string;platform:string;brief:string;eligibility:string;metric:string;rate:number;budget:number;status:Status;applications:Application[]};
 export type BrandData={campaigns:Campaign[];profile:Record<string,string>;funds:number};
 export const blank:Campaign={id:'',title:'',objective:'Awareness',platform:'Instagram',brief:'',eligibility:'',metric:'Eligible views',rate:1,budget:1000,status:'Draft',applications:[]};
