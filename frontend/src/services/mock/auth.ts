@@ -21,3 +21,5 @@ export const auth:AuthService={
  async onboard(profile){const a=current();if(!a.verified||a.role==='admin')throw Error('Onboarding unavailable.');return update({...a,profile,onboarded:true});}
 };
 export function destination(u:User){return !u.verified?'/verify-email':u.role==='admin'?'/admin/dashboard':u.onboarded?`/${u.role}/dashboard`:`/${u.role}/onboarding`;}
+
+export function listDemoUsers():User[]{return read().map(publicUser);}
