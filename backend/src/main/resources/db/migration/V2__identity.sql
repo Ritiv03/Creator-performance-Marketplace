@@ -1,0 +1,4 @@
+CREATE TABLE users (id BIGINT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(254) NOT NULL UNIQUE, password_hash VARCHAR(100) NOT NULL, display_name VARCHAR(120) NOT NULL, role VARCHAR(16) NOT NULL, account_status VARCHAR(16) NOT NULL DEFAULT 'ACTIVE', token_version BIGINT NOT NULL DEFAULT 0, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE brand_profiles (user_id BIGINT PRIMARY KEY, company_name VARCHAR(200) NOT NULL, website VARCHAR(500), industry VARCHAR(120), FOREIGN KEY (user_id) REFERENCES users(id));
+CREATE TABLE creator_profiles (user_id BIGINT PRIMARY KEY, bio VARCHAR(2000), content_category VARCHAR(120), FOREIGN KEY (user_id) REFERENCES users(id));
+CREATE TABLE refresh_tokens (token_hash CHAR(64) PRIMARY KEY, user_id BIGINT NOT NULL, expires_at TIMESTAMP NOT NULL, FOREIGN KEY (user_id) REFERENCES users(id), INDEX (user_id));

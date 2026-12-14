@@ -1,53 +1,136 @@
-import Image from "next/image";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { ActionLink } from "@/components/shared/action-link";
-import { Container } from "@/components/layout/container";
-import { Eyebrow } from "@/components/marketing/eyebrow";
-import { SectionHeading } from "@/components/marketing/section-heading";
-import { FeatureCard } from "@/components/marketing/feature-card";
-import { ProcessCard } from "@/components/marketing/process-card";
-import { AudienceCard } from "@/components/marketing/audience-card";
-import { routes } from "@/constants/routes";
+import Link from "next/link";
 
-const steps = ["Brand defines campaign terms", "Brand pre-funds the campaign", "Creators accept terms", "Create and publish content", "Verify eligible results", "Settle earnings and reconcile payouts"];
-const questions = [
-  ["Who is CreatorHub for?", "We are building a marketplace for brands seeking measurable campaigns and creators looking for performance-based opportunities."],
-  ["How will creator earnings work?", "Campaign terms will define eligible results and rewards before creators accept. Earnings will depend on verified performance under those terms."],
-  ["How will campaign performance be verified?", "The planned workflow uses evidence-backed measurement and eligibility checks before settlement."],
-  ["Can I launch a campaign today?", "CreatorHub is currently in development. Registration pages are previews; live campaigns and payments are not available yet."],
-];
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
-      <main id="main-content">
-        <Container className="marketing-hero grid min-w-0 items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:py-24">
-          <div>
-            <Eyebrow>Performance meets creativity</Eyebrow>
-            <h1 className="text-[clamp(2.25rem,7vw,3rem)] font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">Great content.<br/><span className="text-primary">Real impact.</span><br/>Better rewards.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">A marketplace connecting ambitious brands with talented creators. Launch campaigns, measure verified performance and reward results.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row"><ActionLink href={routes.brandRegister}>I&apos;m a Brand</ActionLink><ActionLink href={routes.creatorRegister} variant="secondary">I&apos;m a Creator</ActionLink></div>
-            <p className="mt-5 text-sm text-muted-foreground">Currently in development · Explore our marketplace vision</p>
+    <main className="min-h-screen bg-[#080E1C] text-white">
+
+      {/* Navigation */}
+      <nav className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-5 sm:px-8">
+
+        <h1 className="text-2xl font-bold tracking-tight">
+          Creator<span className="text-teal-400">Hub</span>
+        </h1>
+
+        <div className="hidden items-center gap-8 text-sm text-gray-300 md:flex">
+          <Link href="#features" className="hover:text-teal-400">
+            Features
+          </Link>
+
+          <Link href="#how-it-works" className="hover:text-teal-400">
+            How it works
+          </Link>
+
+          <Link href="#about" className="hover:text-teal-400">
+            About
+          </Link>
+        </div>
+
+        <Link
+          href="/login"
+          className="rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-teal-400"
+        >
+          Get Started
+        </Link>
+
+      </nav>
+
+      {/* Hero */}
+      <section className="mx-auto flex max-w-6xl flex-col items-center px-6 py-32 text-center">
+
+        <span className="mb-6 rounded-full border border-teal-400/30 bg-teal-400/10 px-4 py-2 text-sm text-teal-300">
+          The future of performance-based creator marketing
+        </span>
+
+        <h2 className="max-w-4xl text-5xl font-bold leading-tight md:text-7xl">
+          Turn Creator Content Into
+          <span className="block text-teal-400">
+            Measurable Growth.
+          </span>
+        </h2>
+
+        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-gray-400">
+          A marketplace connecting ambitious brands with talented creators.
+          Launch campaigns, measure verified performance and reward results.
+        </p>
+
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+
+          <Link
+            href="/brand/register"
+            className="rounded-lg bg-teal-500 px-8 py-4 font-semibold text-slate-950 hover:bg-teal-400"
+          >
+            I&apos;m a Brand
+          </Link>
+
+          <Link
+            href="/creator/register"
+            className="rounded-lg border border-white/20 px-8 py-4 font-semibold hover:bg-white/10"
+          >
+            I&apos;m a Creator
+          </Link>
+
+        </div>
+
+      </section>
+
+      {/* Features */}
+      <section
+        id="features"
+        className="mx-auto grid max-w-6xl gap-6 px-6 pb-24 md:grid-cols-3"
+      >
+
+        {[
+          {
+            title: "Launch Campaigns",
+            description:
+              "Create performance-driven campaigns with clear objectives and budgets."
+          },
+          {
+            title: "Verify Performance",
+            description:
+              "Track campaign results using evidence-backed performance measurement."
+          },
+          {
+            title: "Reward Results",
+            description:
+              "Give creators transparent earnings based on verified campaign performance."
+          }
+        ].map((feature) => (
+
+          <div
+            key={feature.title}
+            className="rounded-2xl border border-white/10 bg-white/[0.03] p-8"
+          >
+            <h3 className="text-xl font-semibold text-teal-300">
+              {feature.title}
+            </h3>
+
+            <p className="mt-4 leading-relaxed text-gray-400">
+              {feature.description}
+            </p>
           </div>
-          <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-            <div className="relative flex min-h-72 flex-col justify-between overflow-hidden rounded-3xl bg-[#6D28D9] p-7 text-white sm:row-span-2">
-              <span className="text-xs font-semibold uppercase tracking-widest">The creator economy</span>
-              <svg aria-hidden="true" viewBox="0 0 220 220" className="mx-auto my-5 w-full max-w-56" fill="none"><circle cx="110" cy="110" r="98" fill="#A78BFA"/><circle cx="110" cy="110" r="73" stroke="white" strokeWidth="2" strokeDasharray="5 8"/><rect x="52" y="66" width="116" height="88" rx="20" fill="#171717" transform="rotate(-12 110 110)"/><path d="M98 88L135 110L98 132Z" fill="#FF6B35"/><path d="M174 20v32m-16-16h32M30 165v24m-12-12h24" stroke="white" strokeWidth="5" strokeLinecap="round"/></svg>
-              <p className="text-3xl font-bold leading-tight">Make creativity count.</p>
-            </div>
-            <div className="rounded-3xl bg-secondary p-6 text-secondary-foreground"><p className="text-xs font-semibold uppercase tracking-widest">Measure</p><svg aria-hidden="true" viewBox="0 0 160 70" className="my-4 h-20 w-full" fill="none"><path d="M5 65H155" stroke="currentColor" opacity=".3"/><path d="M12 53L45 40L72 48L105 23L148 8" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/></svg><p className="text-2xl font-bold">Evidence, not guesswork.</p></div>
-            <div className="rounded-3xl bg-brand-orange p-6 text-neutral-900"><p className="text-xs font-semibold uppercase tracking-widest">Reward</p><p className="mt-6 text-3xl font-bold leading-tight">Create.<br/>Earn.<br/>Repeat.</p></div>
-          </div>
-        </Container>
-        <section id="features" className="border-y border-border bg-card py-16 sm:py-24"><Container><SectionHeading title="Built around real performance." description="Clear terms, evidence-backed measurement and transparent rewards are at the heart of our marketplace."/><div className="grid gap-4 md:grid-cols-3">{[{title:"Launch campaigns",description:"Define objectives, budgets and reward terms before a campaign begins."},{title:"Verify performance",description:"Measure eligible results using evidence-backed checks."},{title:"Reward results",description:"Connect creator earnings to verified campaign performance."}].map((item)=><FeatureCard key={item.title} {...item}/>)}</div></Container></section>
-        <section id="how-it-works"><Container className="py-16 sm:py-24"><SectionHeading title="From idea to impact." description="Our planned six-stage campaign workflow."/><ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{steps.map((step,i)=><ProcessCard key={step} step={i+1} title={step}/>)}</ol></Container></section>
-        <section id="audiences" className="bg-card py-16 sm:py-24"><Container><SectionHeading title="Two sides. One shared goal."/><div className="grid gap-5 md:grid-cols-2"><AudienceCard title="For brands" description="Set clear campaign goals and connect with creators who can help you achieve them." href={routes.brands} action="Explore brand benefits"/><AudienceCard title="For creators" description="Discover opportunities, understand campaign terms and earn based on eligible results." href={routes.creators} action="Explore creator opportunities"/></div></Container></section>
-        <section id="about"><Container className="py-16 sm:py-24"><SectionHeading title="About CreatorHub" description="We are building a performance-based creator marketplace with clear campaign terms, evidence-backed measurement and transparent earnings."/><div className="mt-12 grid gap-8 lg:grid-cols-[1fr_2fr]"><h2 className="text-3xl font-bold">Questions, answered.</h2><div className="divide-y divide-border border-y border-border">{questions.map(([q,a])=><details key={q} className="group py-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 leading-relaxed text-muted-foreground">{a}</p></details>)}</div></div></Container></section>
-        <Container className="pb-16 sm:pb-24"><section className="rounded-3xl bg-[#171717] px-6 py-12 text-center text-white sm:p-16"><h2 className="text-4xl font-bold tracking-tight sm:text-5xl">Let&apos;s make creativity count.</h2><p className="mx-auto mt-4 max-w-xl text-neutral-300">Explore the brand and creator experiences we are building.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><ActionLink href={routes.brandRegister} variant="accent">For brands</ActionLink><a href={routes.creatorRegister} className="rounded-lg border border-white/60 px-8 py-4 font-semibold hover:bg-white/10">For creators</a></div></section></Container>
-      </main>
-      <div className="mx-auto max-w-4xl px-4 pb-10"><Image src="/images/marketplace-flow.svg" alt="" width={720} height={240} className="h-auto w-full rounded-3xl" /></div>
-      <SiteFooter />
-    </div>
+
+        ))}
+
+      </section>
+
+      <section id="how-it-works" className="mx-auto max-w-6xl px-6 pb-24">
+        <h2 className="mb-8 text-3xl font-bold">How it works</h2>
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {["Brand defines campaign terms", "Brand pre-funds the campaign", "Creators accept terms", "Create and publish content", "Verify eligible results", "Settle earnings and reconcile payouts"].map((step, i) => (
+            <li key={step} className="rounded-xl border border-white/10 p-5"><span className="mr-3 text-teal-400">{i + 1}.</span>{step}</li>
+          ))}
+        </ol>
+      </section>
+      <section id="about" className="mx-auto max-w-6xl px-6 pb-24">
+        <h2 className="mb-4 text-3xl font-bold">About CreatorHub</h2>
+        <p className="max-w-2xl text-gray-400">Our goal is to connect brands and creators through clear campaign terms, evidence-based measurement and transparent earnings. The marketplace is currently in development.</p>
+      </section>
+
+      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">
+        © {new Date().getFullYear()} CreatorHub. All rights reserved.
+      </footer>
+
+    </main>
   );
 }
